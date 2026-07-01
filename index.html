@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>계산기</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'맑은 고딕',sans-serif;
+}
+
+body{
+
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(135deg,#d8ffd8,#b9f6ca,#e8ffe8);
+
+    overflow:hidden;
+}
+
+
+/* 수학 분위기 배경 */
+
+body::before{
+
+content:"π   √   ∑   ∫   x²   cos   sin   log   θ   Δ   ∞";
+
+position:absolute;
+
+font-size:90px;
+
+color:rgba(255,255,255,0.18);
+
+transform:rotate(-18deg);
+
+letter-spacing:35px;
+
+top:15%;
+
+left:-10%;
+
+width:130%;
+
+white-space:nowrap;
+
+}
+
+
+.calculator{
+
+width:390px;
+
+background:rgba(255,255,255,0.45);
+
+backdrop-filter:blur(12px);
+
+border-radius:30px;
+
+padding:25px;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,.18);
+
+border:2px solid rgba(255,255,255,.5);
+
+position:relative;
+
+z-index:2;
+
+}
+
+.title{
+
+text-align:center;
+
+font-size:38px;
+
+font-weight:bold;
+
+color:#0b6b28;
+
+letter-spacing:5px;
+
+margin-bottom:18px;
+
+text-shadow:2px 2px 6px white;
+
+}
+
+.display{
+
+width:100%;
+
+height:75px;
+
+border:none;
+
+border-radius:18px;
+
+background:white;
+
+font-size:36px;
+
+text-align:right;
+
+padding-right:15px;
+
+margin-bottom:18px;
+
+box-shadow: inset 0 0 10px rgba(0,0,0,.15);
+
+}
+
+.buttons{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:12px;
+
+}
+
+button{
+
+height:68px;
+
+border:none;
+
+border-radius:18px;
+
+font-size:25px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.2s;
+
+box-shadow:0 5px 12px rgba(0,0,0,.15);
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+
+}
+
+.number{
+
+background:#ecfff1;
+
+}
+
+.operator{
+
+background:#82d173;
+
+color:white;
+
+}
+
+.equal{
+
+background:#0d9b43;
+
+color:white;
+
+grid-column:span 2;
+
+}
+
+.clear{
+
+background:#ff7070;
+
+color:white;
+
+}
+
+.zero{
+
+grid-column:span 2;
+
+}
+
+.footer{
+
+margin-top:20px;
+
+text-align:center;
+
+font-size:24px;
+
+font-weight:bold;
+
+letter-spacing:4px;
+
+color:#066d31;
+
+text-shadow:1px 1px white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="calculator">
+
+<div class="title">
+🧠 계산기
+</div>
+
+<input
+type="text"
+id="display"
+class="display"
+readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clr()">C</button>
+<button class="operator" onclick="add('/')">÷</button>
+<button class="operator" onclick="add('*')">×</button>
+<button class="operator" onclick="back()">←</button>
+
+<button class="number" onclick="add('7')">7</button>
+<button class="number" onclick="add('8')">8</button>
+<button class="number" onclick="add('9')">9</button>
+<button class="operator" onclick="add('-')">−</button>
+
+<button class="number" onclick="add('4')">4</button>
+<button class="number" onclick="add('5')">5</button>
+<button class="number" onclick="add('6')">6</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button class="number" onclick="add('1')">1</button>
+<button class="number" onclick="add('2')">2</button>
+<button class="number" onclick="add('3')">3</button>
+<button class="operator" onclick="add('.')">.</button>
+
+<button class="number zero" onclick="add('0')">0</button>
+<button class="equal" onclick="calc()">=</button>
+
+</div>
+
+<div class="footer">
+🌿 Wild Flower 🌿
+</div>
+
+</div>
+
+<script>
+
+let display=document.getElementById("display");
+
+function add(value){
+
+display.value+=value;
+
+}
+
+function clr(){
+
+display.value="";
+
+}
+
+function back(){
+
+display.value=display.value.slice(0,-1);
+
+}
+
+function calc(){
+
+try{
+
+display.value=eval(display.value);
+
+}
+
+catch{
+
+display.value="Error";
+
+}
+
+}
+
+document.addEventListener("keydown",function(e){
+
+if((e.key>='0'&&e.key<='9')||
+['+','-','*','/','.'].includes(e.key)){
+
+display.value+=e.key;
+
+}
+
+else if(e.key==="Enter"){
+
+calc();
+
+}
+
+else if(e.key==="Backspace"){
+
+back();
+
+}
+
+else if(e.key==="Delete"){
+
+clr();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
